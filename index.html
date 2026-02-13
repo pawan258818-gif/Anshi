@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asta's Heart ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:#fffafc;
+  text-align:center;
+  overflow-x:hidden;
+  color:#ff4b6e;
+}
+
+/* PASSWORD PAGE */
+#lock{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.corner{
+  position:fixed;
+  font-size:50px;
+}
+.tl{top:10px;left:10px}
+.tr{top:10px;right:10px}
+.bl{bottom:10px;left:10px}
+.br{bottom:10px;right:10px}
+
+input{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid pink;
+  width:200px;
+  text-align:center;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  background:#ff4b6e;
+  color:white;
+  font-size:16px;
+}
+
+.hidden{display:none}
+
+/* envelope */
+.envelope{
+  font-size:90px;
+  cursor:pointer;
+  margin-top:120px;
+  animation:pop 1.5s infinite alternate;
+}
+@keyframes pop{
+  from{transform:scale(1);}
+  to{transform:scale(1.1);}
+}
+
+.kitty{
+  width:130px;
+  margin-top:20px;
+}
+
+#text{
+  max-width:330px;
+  margin:auto;
+  font-size:18px;
+  line-height:28px;
+  white-space:pre-line;
+}
+
+/* galleries */
+.gallery{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:20px;
+}
+.gallery img{
+  width:150px;
+  height:200px;
+  border-radius:15px;
+  object-fit:cover;
+}
+
+.section{
+  margin-top:30px;
+}
+
+/* hearts */
+.heart{
+  position:fixed;
+  font-size:18px;
+  animation:fly 6s linear infinite;
+}
+@keyframes fly{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌻 corners -->
+<div class="corner tl">🌻</div>
+<div class="corner tr">🌻</div>
+<div class="corner bl">🌻</div>
+<div class="corner br">🌻</div>
+
+
+<!-- PASSWORD -->
+<div id="lock">
+  <h2>Welcome in Asta's Heart ❤️</h2>
+  <input type="password" id="pass">
+  <button onclick="check()">Enter</button>
+</div>
+
+
+<!-- SONG -->
+<audio id="song" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- ENVELOPE -->
+<div id="env" class="envelope hidden" onclick="openLetter()">💌</div>
+
+
+<!-- MESSAGE -->
+<div id="message" class="hidden">
+  <img class="kitty" src="image0.jpg">
+  <h2>For My Cutie ❤️</h2>
+  <p id="text"></p>
+  <button id="nextBtn" class="hidden" onclick="showPhotos()">Next ❤️</button>
+</div>
+
+
+<!-- OLD PHOTOS -->
+<div id="photos" class="hidden">
+  <h2>When I See My Cutie ❤️</h2>
+
+  <div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+    <img src="photo4.jpg">
+    <img src="photo5.jpg">
+  </div>
+
+  <button onclick="showMemories()">Next ❤️</button>
+</div>
+
+
+<!-- MEMORIES -->
+<div id="memories" class="hidden">
+
+  <h1>Our Memories ❤️</h1>
+
+  <div class="section">
+    <h3>How it started ✨</h3>
+    <div class="gallery">
+      <img src="start1.jpg">
+      <img src="start2.jpg">
+      <img src="start3.jpg">
+      <img src="start4.jpg">
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>How it's going 💕</h3>
+    <div class="gallery">
+      <img src="now1.jpg">
+      <img src="now2.jpg">
+      <img src="now3.jpg">
+      <img src="now4.jpg">
+    </div>
+  </div>
+
+  <button onclick="goValentine()">Next ❤️</button>
+</div>
+
+
+<!-- ❤️ VALENTINE PAGE -->
+<div id="valentine" class="hidden">
+  <h1 style="font-size:22px;
+  width:90%;
+  margin:auto;  
+  margin-top:70px;">Will you be my
+ Valentine? ❤️</h1>
+
+  <img src="image143.jpg" style="width:85%;border-radius:20px">
+
+  <div>
+    <button onclick="sayYes()">YES ❤️</button>
+    <button id="noBtn" onclick="noTrick()">NO 😢</button>
+  </div>
+</div>
+
+
+<!-- 💍 MARRIAGE PAGE -->
+<div id="married" class="hidden">
+
+  <h1 style="font-size:22px;">Now we are Married 💍❤️</h1>
+
+  <img class="kitty" src="image11.jpg">
+
+  <img src="marriage.jpg" style="width:85%;border-radius:20px;margin-top:15px">
+
+  <div class="gallery">
+    <img src="baby1.jpg">
+    <img src="baby2.jpg">
+    <img src="baby3.jpg">
+    <img src="baby4.jpg">
+  </div>
+
+  <h2>I Love You Sakshi ❤️</h2>
+</div>
+
+
+
+<script>
+
+/* floating hearts */
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="💗";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},400);
+
+
+/* password */
+function check(){
+ let p=document.getElementById("pass").value;
+
+ if(p.toLowerCase()==="anshi"){
+   document.getElementById("lock").style.display="none";
+   document.getElementById("env").classList.remove("hidden");
+   document.getElementById("song").play();
+ } else {
+   alert("Wrong password 😢");
+ }
+}
+
+
+/* open envelope */
+function openLetter(){
+ document.getElementById("env").style.display="none";
+ document.getElementById("message").classList.remove("hidden");
+ typing();
+}
+
+
+/* typing */
+const msg = `
+Hey Cutie (Anshi) 🥰
+Tum meri life ka sabse beautiful chapter ho,
+Jab tum mere sath hoti ho na,
+To sab magic lagta hai.
+Life bahut easy lagti hai aur meri problem, pain aur overthinking sab khatam ho jati hai.
+Thank you for loving me,
+Thank you for understanding me,
+And thank you for always being mine.
+
+This heart will always belong to you ❤️
+
+I Will Stay Forever 🤗
+Sakshi, I Love You 😘😘🩷
+`;
+
+let i=0;
+
+function typing(){
+ if(i<msg.length){
+  document.getElementById("text").innerHTML+=msg.charAt(i);
+  i++;
+  setTimeout(typing,30);
+ }else{
+  document.getElementById("nextBtn").classList.remove("hidden");
+ }
+}
+
+
+/* FLOW */
+function showPhotos(){
+ message.style.display="none";
+ photos.classList.remove("hidden");
+}
+
+function showMemories(){
+ photos.style.display="none";
+ memories.classList.remove("hidden");
+}
+
+
+/* ❤️ Valentine */
+function goValentine(){
+ memories.style.display="none";
+ valentine.classList.remove("hidden");
+}
+
+
+/* YES */
+function sayYes(){
+ valentine.style.display="none";
+ married.classList.remove("hidden");
+}
+
+
+/* NO → YES 😈 */
+function noTrick(){
+ let btn=document.getElementById("noBtn");
+ btn.innerHTML="YES ❤️";
+ btn.onclick=sayYes;
+}
+
+</script>
+
+</body>
+</html>
